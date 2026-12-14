@@ -1,0 +1,1875 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#111315">
+<title>GUANGZHOU 26.12 — Travel Guide</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root {
+  --bg: #F4F3EF;
+  --surface: #FFFFFF;
+  --surface-2: #F9F8F5;
+  --obsidian: #111315;
+  --obsidian-2: #1D2024;
+  --ink: #141618;
+  --ink-2: #4A4F55;
+  --muted: #7A8087;
+  --line: #E5E3DC;
+  --line-strong: #D4D1C8;
+  --accent: #D94626;
+  --accent-soft: #FDF0EC;
+  --blue: #234B82;
+  --blue-soft: #EEF3FA;
+  --green: #1B6B4F;
+  --green-soft: #EAF5F0;
+  --cafe: #6E4726;
+  --cafe-soft: #F7F0E8;
+  --amber: #9A6412;
+  --amber-soft: #FBF4E6;
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow-card: 0 1px 2px rgba(17,19,21,0.03), 0 6px 20px rgba(17,19,21,0.035);
+  --shadow-float: 0 10px 30px rgba(17,19,21,0.18);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--obsidian);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(96px + var(--safe-b));
+}
+
+button, a {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ── Masthead ── */
+.masthead {
+  background: var(--obsidian);
+  color: #FFFFFF;
+  padding: 28px 20px 26px;
+  position: relative;
+  overflow: hidden;
+}
+.masthead::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217,70,38,0.28) 0%, rgba(217,70,38,0) 70%);
+  pointer-events: none;
+}
+.masthead-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+}
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #A0A5AC;
+}
+.issue-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.masthead h1 {
+  font-size: clamp(32px, 9vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  margin: 0 0 10px;
+}
+.masthead h1 span { color: var(--accent); }
+.masthead-sub {
+  font-size: 13.5px;
+  color: #B4B9C0;
+  margin: 0 0 20px;
+  line-height: 1.55;
+}
+
+/* Bento Flight & Stay inside Masthead */
+.bento-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .bento-top { grid-template-columns: 1fr 1fr; }
+}
+.bento-dark {
+  background: var(--obsidian-2);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+}
+.bento-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8A9099;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bento-kicker .dot { color: #4AD295; letter-spacing: 0.04em; }
+.flight-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+.flight-row b { color: #FFFFFF; font-weight: 700; }
+.flight-row span { color: #B4B9C0; }
+.hotel-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+}
+.hotel-cn {
+  font-size: 11.5px;
+  color: #9AA0A8;
+  margin-bottom: 10px;
+}
+.dark-actions { display: flex; gap: 6px; }
+.btn-dark {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.07);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-dark:active { background: rgba(255,255,255,0.16); }
+
+/* ── Sticky Day Switcher ── */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(244,243,239,0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.sticky-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 16px 0;
+}
+.day-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+.day-pill {
+  flex: 1 0 auto;
+  min-width: 78px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all 0.15s ease;
+}
+.day-pill .d-num {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.day-pill .d-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-top: 1px;
+}
+.day-pill.active {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  box-shadow: 0 4px 12px rgba(17,19,21,0.18);
+}
+.day-pill.active .d-num { color: var(--accent); }
+.day-pill.active .d-date { color: #FFFFFF; }
+
+.progress-track {
+  height: 2px;
+  background: transparent;
+  margin: 0 -16px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+/* ── Main Content ── */
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 16px 24px;
+}
+
+.day-intro { margin-bottom: 18px; }
+.day-intro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.day-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.day-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.day-intro h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+  line-height: 1.28;
+}
+.day-intro p {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  margin: 0;
+  line-height: 1.58;
+}
+
+/* Mall Course Strip (Day 1) */
+.mall-strip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.mall-strip summary {
+  padding: 13px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mall-strip summary::-webkit-details-marker { display: none; }
+.mall-strip summary .chev { transition: transform 0.2s ease; color: var(--muted); }
+.mall-strip[open] summary .chev { transform: rotate(180deg); }
+.mall-body { padding: 0 16px 14px; border-top: 1px solid var(--line); }
+.mall-note { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+.mall-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #F0EFEA;
+}
+.mall-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.mall-row b { display: block; font-size: 13px; }
+.mall-row span { font-size: 11.5px; color: var(--muted); }
+
+/* ── Timeline Cards ── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.event-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 16px 16px 14px;
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.event-card.is-done { opacity: 0.54; background: #F8F7F4; }
+.event-card.is-done .ev-title { text-decoration: line-through; color: var(--muted); }
+
+.ev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ev-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ev-time {
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.ev-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #F0F1F3;
+  color: #464B52;
+}
+.ev-pill.food { background: var(--accent-soft); color: var(--accent); }
+.ev-pill.cafe { background: var(--cafe-soft); color: var(--cafe); }
+.ev-pill.sight { background: var(--blue-soft); color: var(--blue); }
+.ev-pill.night { background: #1B1E23; color: #FFFFFF; }
+.ev-pill.skip {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.check-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.check-btn.checked {
+  background: var(--green-soft);
+  border-color: #B8DFCE;
+  color: var(--green);
+}
+
+.ev-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.32;
+  margin: 0 0 6px;
+}
+
+.kind-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 9px;
+  margin-bottom: 10px;
+}
+.kind-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.kind-dot.cafe { background: var(--cafe); }
+.kind-dot.sight { background: var(--blue); }
+.kind-dot.transit { background: var(--muted); }
+
+/* Best Menu Highlight Box */
+.best-box {
+  background: #FCF7F2;
+  border: 1px solid #EFE2D3;
+  border-radius: 10px;
+  padding: 8px 11px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: #3D2B1D;
+  line-height: 1.5;
+}
+.best-box b {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+.best-box.cafe-best b { color: var(--cafe); }
+
+.ev-desc {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  margin: 0 0 11px;
+  line-height: 1.6;
+}
+
+.meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 9px 11px;
+  background: var(--surface-2);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.meta-item { display: inline-flex; align-items: center; gap: 5px; }
+.meta-item svg { width: 13px; height: 13px; color: var(--muted); flex-shrink: 0; }
+
+/* Buttons */
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  transition: background 0.12s ease, transform 0.1s ease;
+}
+.btn:active { transform: scale(0.97); background: #EFECE6; }
+.btn.solid { background: var(--obsidian); border-color: var(--obsidian); color: #FFFFFF; }
+.btn.sm { padding: 6px 10px; font-size: 11.5px; min-height: 32px; border-radius: 8px; }
+
+/* Collapsible Alternatives Drawer */
+.alt-drawer {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.alt-drawer summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+.alt-drawer summary::-webkit-details-marker { display: none; }
+.alt-drawer summary .chev { transition: transform 0.2s ease; }
+.alt-drawer[open] summary .chev { transform: rotate(180deg); }
+.alt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.alt-card {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.alt-head { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.alt-kind {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: #ECEAE4;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+.alt-best {
+  font-size: 12px;
+  color: #3D2B1D;
+  background: #FCF7F2;
+  border-radius: 7px;
+  padding: 5px 8px;
+  margin-bottom: 6px;
+}
+.alt-best b { color: var(--accent); font-size: 11px; margin-right: 4px; }
+.alt-desc { font-size: 12.5px; color: var(--ink-2); margin: 0 0 8px; line-height: 1.5; }
+
+/* ── Main Page Curated Sections (Always Visible!) ── */
+.sec-divider {
+  margin: 34px 0 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sec-num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 3px;
+}
+.sec-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.sec-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.editorial-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 12px;
+}
+
+/* Recommended Meal Combinations */
+.combo-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #F0EFEA;
+  align-items: start;
+}
+.combo-item:first-child { padding-top: 2px; }
+.combo-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+.combo-day {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--obsidian);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.combo-body { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.combo-body b { color: var(--ink); }
+
+/* Nearby Mall Filter Tabs */
+.mall-filter {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+}
+.mall-filter::-webkit-scrollbar { display: none; }
+.mf-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mf-btn.active {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: #FFFFFF;
+}
+
+.spot-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+@media (min-width: 560px) {
+  .spot-grid { grid-template-columns: 1fr 1fr; }
+}
+.spot-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.spot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.spot-mall {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.spot-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+.spot-menu {
+  font-size: 12px;
+  color: var(--ink-2);
+  background: #FCF7F2;
+  border-radius: 7px;
+  padding: 5px 8px;
+  margin: 6px 0 8px;
+  line-height: 1.45;
+}
+.spot-menu b { color: var(--accent); font-size: 10.5px; margin-right: 4px; }
+.spot-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+/* Budget Grid */
+.budget-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .budget-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.budget-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  box-shadow: var(--shadow-card);
+}
+.budget-box span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.budget-box b { display: block; font-size: 16px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+/* ── Bottom Floating Dock ── */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + var(--safe-b));
+  transform: translateX(-50%);
+  z-index: 80;
+  background: rgba(17,19,21,0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 999px;
+  padding: 6px;
+  display: flex;
+  gap: 4px;
+  box-shadow: var(--shadow-float);
+  max-width: calc(100vw - 24px);
+}
+.dock-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #E4E7EB;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 9px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dock-btn:active { background: rgba(255,255,255,0.14); }
+.dock-btn.accent { background: var(--accent); color: #FFFFFF; }
+
+/* ── Bottom Sheet Modal ── */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17,19,21,0.52);
+  backdrop-filter: blur(3px);
+  z-index: 120;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 130;
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  max-height: 82vh;
+  max-width: 680px;
+  margin: 0 auto;
+  transform: translateY(105%);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.2);
+}
+.sheet.open { transform: translateY(0); }
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  background: #D5D7DA;
+  border-radius: 999px;
+  margin: 10px auto 4px;
+}
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-header h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+.sheet-close {
+  border: 0;
+  background: #F1F2F4;
+  color: var(--ink);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 15px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.sheet-body {
+  padding: 16px 20px calc(24px + var(--safe-b));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.big-card {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.big-cn { font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.4; margin-bottom: 4px; }
+.big-kr { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.todo-item:last-child { border-bottom: 0; }
+.todo-item input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--obsidian);
+  flex-shrink: 0;
+}
+.deadline-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--obsidian);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 200;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: var(--shadow-float);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.disclaimer {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow-row">
+      <span class="eyebrow">GUANGZHOU · COUPLE EDITION</span>
+      <span class="issue-tag">4N 5D · DEC 2026</span>
+    </div>
+    <h1>Guangzhou<span>.</span></h1>
+    <p class="masthead-sub">2026.12.25(금) — 12.29(화) · 도보 최소화(디디 중심) · 동선별 유명 카페/티 & 베스트 메뉴 · 대안 식당 완비</p>
+
+    <div class="bento-top">
+      <div class="bento-dark">
+        <div class="bento-kicker"><span>FLIGHTS</span><span class="dot">● 결제 완료</span></div>
+        <div class="flight-row"><b>12/25 KE867</b><span>ICN T2 09:00 → CAN T2 12:10</span></div>
+        <div class="flight-row"><b>12/29 KE868</b><span>CAN T2 13:20 → ICN T2 17:40</span></div>
+      </div>
+      <div class="bento-dark">
+        <div class="bento-kicker"><span>STAY · 4 NIGHTS</span><span class="dot">● 결제 완료</span></div>
+        <div class="hotel-name">그란디 레전 (타이쿠후이 / 시파이차오)</div>
+        <div class="hotel-cn">广州丽呈格芮酒店（天河体育中心太古汇店）</div>
+        <div class="dark-actions">
+          <a class="btn-dark" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E5%B9%BF%E5%B7%9E%E4%B8%BD%E5%91%88%E6%A0%BC%E8%8A%AE%E9%85%92%E5%BA%97%EF%BC%88%E5%A4%A9%E6%B2%B3%E4%BD%93%E8%82%B2%E4%B8%AD%E5%BF%83%E5%A4%AA%E5%8F%A4%E6%B1%87%E5%BA%97%EF%BC%89&city=%E5%B9%BF%E5%B7%9E">Amap 열기</a>
+          <button class="btn-dark" data-copy="广州丽呈格芮酒店（天河体育中心太古汇店）">중국어 복사</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-nav">
+  <div class="sticky-inner">
+    <div class="day-tabs" id="day-tabs"></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 1. Day Timeline -->
+  <section id="day-view"></section>
+
+  <!-- 2. 추천 식사 & 카페 조합 (Main Page Always Visible) -->
+  <div class="sec-divider" id="sec-combo">
+    <div>
+      <span class="sec-num">CURATED 01</span>
+      <h2 class="sec-title">추천 식사 & 카페 조합</h2>
+    </div>
+  </div>
+  <p class="sec-sub">비둘기고기 전문점 제외 · 특별식(취위안 또는 광주주가 월연화청점)은 여행 중 1회만 선택 권장</p>
+  <div class="editorial-card">
+    <div class="combo-item">
+      <div class="combo-day">12/25<br>금</div>
+      <div class="combo-body"><b>저녁</b> 창라이샤오쥐(파크센트럴) · 페이다추 · 빙성품미 중 택1 (꿔바로우 东北人 대안)<br><b>카페·티</b> 아마수작(阿嬷手作) 타로 모찌 밀크티 또는 HEYTEA 치즈 포도 티</div>
+    </div>
+    <div class="combo-item">
+      <div class="combo-day">12/26<br>토</div>
+      <div class="combo-body"><b>점심</b> 타오타오쥐 본점 또는 판시주가(泮溪酒家) / <b>저녁</b> 광주주가 본점 또는 취위안(翠园)<br><b>카페·티</b> 용칭팡 喜茶(희차 서관 테마점) · 샤몐섬 민트 스타벅스 리저브</div>
+    </div>
+    <div class="combo-item">
+      <div class="combo-day">12/27<br>일</div>
+      <div class="combo-body"><b>점심</b> 취이화 뽀짜이판(베이징루 톈허청) 또는 점도덕 / <b>저녁</b> 샤오빙성(小炳胜) 또는 타오타오쥐<br><b>카페·티</b> 패왕차희(CHAGEE) 백아절현 · 라이후이 커피(来回咖啡) 얼그레이 케이크</div>
+    </div>
+    <div class="combo-item">
+      <div class="combo-day">12/28<br>월</div>
+      <div class="combo-body"><b>아점</b> 점도덕 화청루점 / <b>저녁</b> 페이다추 K11점 또는 마파두부(川府隐)<br><b>카페·티</b> K11/주장신청 %Arabica 스페니시 라떼 또는 Manner 계화 라떼</div>
+    </div>
+  </div>
+
+  <!-- 3. 숙소 주변 쇼핑몰 맛집 & 카페 모아보기 (Main Page Always Visible) -->
+  <div class="sec-divider" id="sec-nearby">
+    <div>
+      <span class="sec-num">CURATED 02</span>
+      <h2 class="sec-title">숙소 주변 쇼핑몰 맛집 & 카페</h2>
+    </div>
+  </div>
+  <p class="sec-sub">그란디 레전 호텔 기준 도보·디디 5분권 4대 쇼핑몰 리스트 (필터로 골라보세요)</p>
+  <div class="mall-filter" id="mall-filter"></div>
+  <div class="spot-grid" id="nearby-grid"></div>
+  <p style="font-size:12px;color:var(--muted);margin:10px 2px 0">추가 탐색 후보: 루위(炉鱼 · 생선구이), 타이얼(太二酸菜鱼 · 쏸차이위), 시베이(西贝莜面村 · 서북 가정식)</p>
+
+  <!-- 4. 2인 현지 예상 예산 -->
+  <div class="sec-divider" id="sec-budget">
+    <div>
+      <span class="sec-num">CURATED 03</span>
+      <h2 class="sec-title">2인 현지 예상 예산</h2>
+    </div>
+  </div>
+  <p class="sec-sub">항공·숙박 제외 · 디디 이동 및 쇼핑몰 식당·카페 포함 기준</p>
+  <div class="budget-grid">
+    <div class="budget-box"><span>식사·카페·티</span><b>¥1,200–1,950</b></div>
+    <div class="budget-box"><span>교통 (디디 중심)</span><b>¥400–650</b></div>
+    <div class="budget-box"><span>입장료·기타</span><b>¥50–200</b></div>
+    <div class="budget-box"><span>총합계</span><b>¥1,650–2,800</b></div>
+  </div>
+
+  <p class="disclaimer">
+    모든 가격·영업시간·지점 정보는 계획용 참고이며 방문 전 Amap 또는 위챗 미니프로그램에서 재확인하세요.
+    중국 현지에서 타일이 깨지는 내장 지도 대신 Amap 바로 열기와 중국어 상호 복사 버튼을 제공합니다.
+    완료/스킵 체크 상태는 현재 기기의 브라우저에 자동 저장됩니다.
+  </p>
+</main>
+
+<!-- Floating Mobile Quick Dock -->
+<div class="dock" role="navigation" aria-label="빠른 도구">
+  <button class="dock-btn" data-sheet="taxi">🚕 택시·호텔</button>
+  <button class="dock-btn accent" data-sheet="phrases">🗣️ 주문 중국어</button>
+  <button class="dock-btn" data-sheet="checklist">✅ 체크·팁</button>
+</div>
+
+<!-- Bottom Sheet -->
+<div class="sheet-backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <h3 id="sheet-title"></h3>
+    <button class="sheet-close" id="sheet-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ICONS = {
+  pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+  photo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+  car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  chev: '<svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+};
+
+const START_DATE = "2026-12-25";
+const REMINDERS = [
+  { item: "알리페이·위챗페이 해외카드 등록 및 테스트", leadDays: 7 },
+  { item: "고덕지도(Amap)·DiDi·로밍/eSIM 준비", leadDays: 7 },
+  { item: "관광지 휴무·식당 지점 및 메뉴 재확인", leadDays: 3 },
+  { item: "항공 터미널(T2)·여권·보조배터리(기내) 확인", leadDays: 1 }
+];
+
+const NEARBY_SPOTS = [
+  { mall: "타이쿠후이", type: "식당", pill: "food", name: "취위안 (翠园)", best: "나폴레옹 파이, 차슈, 딤섬, 해산물", note: "2인 ¥300–500 · 숙소 최인접 특별식 후보", query: "翠园 太古汇" },
+  { mall: "타이쿠후이", type: "식당", pill: "food", name: "타오타오쥐 (陶陶居)", best: "하가우, 붉은쌀 창펀, 카스타드번", note: "2인 ¥150–250 · 깔끔한 쇼핑몰 지점", query: "陶陶居 太古汇" },
+  { mall: "타이쿠후이", type: "카페·티", pill: "cafe", name: "아마수작 (阿嬷手作)", best: "타로 모찌 밀크티(打·米麻薯), 용안 계화 빙수", note: "MU층 MU17 · 위챗 원격 주문 필수", query: "阿嬷手作 太古汇" },
+  { mall: "정자광장", type: "식당", pill: "food", name: "페이다추 (费大厨)", best: "고추 돼지고기 볶음(辣椒炒肉), 미역완자탕", note: "2인 ¥100–180 · 少辣(덜 맵게) 요청", query: "费大厨 正佳广场" },
+  { mall: "파크센트럴", type: "식당", pill: "food", name: "창라이샤오쥐 (常来小聚)", best: "광둥식 소시지 솥밥, 숯불 거위구이, 갑오징어 완자", note: "2인 ¥100–200 · L2층 L217호", query: "常来小聚 天环广场" },
+  { mall: "파크센트럴", type: "카페·티", pill: "cafe", name: "아마수작 (阿嬷手作)", best: "타로 모찌 밀크티(打·米麻薯), 흑당 펄 밀크티", note: "B2층 B258호 · 식사 전 미리 주문 추천", query: "阿嬷手作 天环广场" },
+  { mall: "톈허청", type: "식당", pill: "food", name: "녹차식당 (绿茶餐厅)", best: "구운 닭(绿茶烤鸡), 돌솥 두부, 허니브레드", note: "2인 ¥100–180 · 와이포지아 유사 항저우식", query: "绿茶餐厅 天河城" },
+  { mall: "톈허청", type: "식당", pill: "food", name: "페이다추 (费大厨)", best: "고추 돼지고기 볶음, 대왕 레몬티", note: "2인 ¥100–180 · 정자광장 대기 시 대안", query: "费大厨 天河城" }
+];
+
+const DAYS = [
+  {
+    code: "DAY 01", date: "12.25", wd: "금",
+    area: "TIANHE · 톈허 상권",
+    title: "도착과 숙소 인근 쇼핑몰 미식·티타임",
+    desc: "첫날은 무리한 이동 없이 호텔 바로 옆 대형 쇼핑몰(타이쿠후이·정자광장·파크센트럴) 안에서 쾌적하게 식사와 밀크티를 즐기는 날.",
+    malls: [
+      { name: "1. 타이쿠후이 (太古汇)", info: "고급 복합몰 · 취위안 / 아마수작 · 40–60분", query: "太古汇" },
+      { name: "2. 완링후이 (万菱汇)", info: "패션·라이프스타일 · 30–60분", query: "万菱汇" },
+      { name: "3. 정자광장 (正佳广场)", info: "초대형 복합몰 · 페이다추 · 1–2시간", query: "正佳广场" },
+      { name: "4. 파크센트럴 (天环广场)", info: "정원형 현대몰 · 창라이샤오쥐 / 아마수작 · 40–60분", query: "天环广场" },
+      { name: "5. 톈허청 (天河城)", info: "대중 쇼핑몰 · 페이다추 / 녹차식당 · 1–1.5시간", query: "天河城" }
+    ],
+    events: [
+      {
+        time: "12:10", tag: "이동", pill: "", dot: "transit",
+        kind: "공항 도착 → 호텔 디디 이동",
+        title: "광저우 바이윈 국제공항 T2 도착",
+        desc: "입국심사 및 수하물 수령 후 디디(Didi) 택시로 호텔 이동. 공항에서 시내까지 약 45~60분 소요(총 1.5~2.5시간 여유).",
+        move: "공항 → 호텔 (디디 약 50분)",
+        query: "广州白云国际机场 T2"
+      },
+      {
+        time: "15:00", tag: "숙소", pill: "", dot: "transit",
+        kind: "호텔 체크인 · 여독 풀기",
+        title: "그란디 레전 호텔 체크인 및 휴식",
+        desc: "객실 입실 후 충분히 휴식. 얼리 체크인 불가 시 프론트에 짐을 맡기고 바로 옆 타이쿠후이로 이동.",
+        move: "숙소 기준 도보/디디 3분 상권",
+        query: "广州丽呈格芮酒店（天河体育中心太古汇店）"
+      },
+      {
+        time: "16:30", tag: "카페 · 티", pill: "cafe", dot: "cafe",
+        kind: "타이쿠후이 / 파크센트럴 인기 수제 밀크티",
+        title: "아마수작 (阿嬷手作) & 타이쿠후이 산책",
+        best: "타로 모찌 밀크티 (打·米麻薯), 흑당 펄 생우유 (老红糖珍珠鲜牛乳), 용안 계화 빙수",
+        desc: "광저우 필수 수제 밀크티! 대기 시간이 길 수 있으니 호텔에서 쉬면서 위챗 미니프로그램으로 미리 주문 후 픽업 추천.",
+        stay: "40–60분", see: "타이쿠후이 크리스마스 장식, 카페",
+        photo: "Taikoo Hui Guangzhou",
+        move: "타이쿠후이 MU17 또는 파크센트럴 B258",
+        query: "阿嬷手作 太古汇",
+        alts: [
+          {
+            name: "희차 (喜茶 HEYTEA · 타이쿠후이/정자광장)",
+            kind: "치즈폼 과일티 대표 브랜드",
+            best: "치즈 포도 티 (多肉葡萄), 말차 코코넛 (三倍厚抹)",
+            desc: "아마수작 대기가 너무 길 때 바로 대체하기 좋은 과일티·말차 맛집.",
+            query: "喜茶 太古汇"
+          },
+          {
+            name: "%Arabica (타이쿠후이 / 파크센트럴 인근)",
+            kind: "미니멀 스페셜티 커피",
+            best: "스페니시 라떼 (西班牙拿铁), 교토 라떼",
+            desc: "밀크티보다 깔끔하고 고소한 라떼가 당길 때 추천.",
+            query: "Arabica 广州太古汇"
+          }
+        ]
+      },
+      {
+        time: "18:00", tag: "저녁 · 메인", pill: "food", dot: "",
+        kind: "파크센트럴 쇼핑몰 내 광둥식 식당",
+        title: "창라이샤오쥐 · 파크센트럴점 (常来小聚)",
+        best: "광둥식 소시지 솥밥 (自制生晒腊味煲仔饭), 숯불 거위구이, 갑오징어 완자",
+        desc: "쾌적한 쇼핑몰 안에서 정갈하게 즐기는 광둥식 솥밥과 거위구이. 2인 ¥100–200 예상.",
+        move: "天环广场 L2层 L217号铺 (타이쿠후이에서 도보/디디)",
+        query: "常来小聚 天河路218号天环广场L2层L217号铺",
+        alts: [
+          {
+            name: "페이다추 (费大厨辣椒炒肉 · 정자광장 / 톈허청점)",
+            kind: "쇼핑몰 내 인기 후난식 고추볶음 식당",
+            best: "고추 돼지고기 볶음 (辣椒炒肉), 미역 완자탕, 대왕 레몬티",
+            desc: "불향 가득한 흑돼지 볶음. 매운 편(少辣 요청). 2인 ¥100–180.",
+            query: "费大厨辣椒炒肉 正佳广场"
+          },
+          {
+            name: "빙성품미 (炳胜品味 · 톈허동로점)",
+            kind: "광둥식 정통 구이·요리 대형 식당",
+            best: "꿀 차슈 (秘制黑叉烧), 거위구이, 파인애플번",
+            desc: "숙소 도보권 유명 지점. 2인 ¥180–350.",
+            query: "炳胜品味 天河东路168号"
+          },
+          {
+            name: "취위안 (翠园) 또는 타오타오쥐 (陶陶居 · 타이쿠후이점)",
+            kind: "타이쿠후이 내 고급 광둥요리 / 딤섬 식당",
+            best: "취위안: 나폴레옹 파이·차슈 / 타오타오쥐: 하가우·붉은쌀 창펀",
+            desc: "크리스마스 인파로 이동이 힘들 때 타이쿠후이 안에서 바로 해결.",
+            query: "翠园 太古汇"
+          },
+          {
+            name: "녹차식당 (绿茶餐厅 · 톈허청점) / 동베이런 (东北人)",
+            kind: "항저우 가정식 / 중국 동북식당(꿔바로우)",
+            best: "녹차식당: 구운 닭·허니브레드 / 동베이런: 꿔바로우(锅包肉)",
+            desc: "부담 없는 중식은 녹차식당(¥100–180), 꿔바로우는 숙소 인근 东北人(¥120–220).",
+            query: "东北人 东北菜 天河南二路36号"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    code: "DAY 02", date: "12.26", wd: "토",
+    area: "LIWAN · 오래된 광저우",
+    title: "핵심 스팟만 짧게 + 백년 노포 & 감성 카페",
+    desc: "긴 도보 종주를 없애고 스팟 입구마다 디디로 5~10분씩 끊어 이동하며 리완구의 핵심만 가볍게 둘러보는 날.",
+    events: [
+      {
+        time: "09:30", tag: "이동", pill: "", dot: "transit",
+        kind: "도심 이동 (디디 또는 지하철 1호선 직통)",
+        title: "호텔 출발 → 천씨서원 입구 하차",
+        desc: "토요일 오전 교통 정체 시 지하철 1호선(시파이차오역 → 천자츠역 직통)도 편리.",
+        move: "호텔 → 천씨서원 (약 30~40분)",
+        query: "陈家祠"
+      },
+      {
+        time: "10:00", tag: "관광 · 평지", pill: "sight", dot: "sight", skip: true,
+        kind: "청대 전통 사당 · 목조/도자기 조각 건축물 관람",
+        title: "천씨서원 (陈家祠)",
+        desc: "영남 전통 건축과 정교한 조각 감상. 계단이 거의 없는 평지 구조. 전통 사당/건축에 흥미가 없다면 스킵하고 바로 점심으로 이동.",
+        stay: "50–60분", see: "지붕 도자기 조각, 목조·석조 공예",
+        photo: "Chen Clan Ancestral Hall",
+        move: "관람 후 입구에서 바로 디디 호출",
+        query: "陈家祠 广州"
+      },
+      {
+        time: "11:15", tag: "점심 · 본점", pill: "food", dot: "",
+        kind: "백년 전통 광둥식 딤섬·차(茶) 식당 본점",
+        title: "타오타오쥐 · 제십보로 본점 (陶陶居)",
+        best: "하가우 (虾饺), 슈마이, 붉은쌀 창펀 (红米肠), 에그타르트",
+        desc: "광저우 딤섬의 상징인 유명 본점. 2인 ¥120–220 예상.",
+        move: "천씨서원에서 디디 약 10분",
+        query: "陶陶居 第十甫路20号",
+        alts: [
+          {
+            name: "판시주가 ★ (泮溪酒家)",
+            kind: "전통 정원형 유명 광둥식 딤섬·요리 식당",
+            best: "마름 떡 (马蹄糕), 녹토끼 하가우, 전통 딤섬류",
+            desc: "리즈완 호수 옆 전통 정원 분위기가 훌륭한 유명 식당. 용칭팡 전후 동선에 잘 맞음. 2인 ¥150–300.",
+            query: "泮溪酒家 龙津西路151号"
+          },
+          {
+            name: "광저우주가 월연서관점 (广州酒家 · 粤宴西关)",
+            kind: "전통 정원형 광둥요리 식당",
+            best: "문창 닭 (文昌鸡), 광둥식 딤섬·구이",
+            desc: "깔끔한 리즈완 인근 광둥요리 지점. 가격·영업시간 방문 전 확인.",
+            query: "广州酒家 粤宴西关 龙津西路102号"
+          },
+          {
+            name: "점도덕 (点都德 · 상샤주 인근) / 차오지 솥밥 (超记煲仔饭)",
+            kind: "대형 딤섬 체인 / 로컬 소시지 솥밥집",
+            best: "점도덕: 금사 붉은쌀 창펀 / 차오지: 랍웨이 소시지 솥밥",
+            desc: "본점 웨이팅이 너무 길 때 즉시 전환 가능.",
+            query: "点都德 上下九"
+          }
+        ]
+      },
+      {
+        time: "12:40", tag: "디저트", pill: "cafe", dot: "cafe", skip: true,
+        kind: "전통 우유푸딩·디저트 노포",
+        title: "난신 우유 디저트 (南信牛奶甜品专家)",
+        best: "쌍피내 (双皮奶 · 팥/망고 토핑), 생강우유 푸딩 (姜撞奶)",
+        desc: "타오타오쥐 본점에서 도보 3분. 따뜻하거나 차가운 광둥 전통 우유푸딩. 우유 디저트에 관심 없으면 스킵.",
+        move: "도보 3분",
+        query: "南信牛奶甜品专家 第十甫路47号"
+      },
+      {
+        time: "13:20", tag: "산책 · 카페", pill: "cafe", dot: "cafe",
+        kind: "리모델링 감성 골목 + 서관 테마 티 카페",
+        title: "용칭팡 (永庆坊) & 희차 서관 테마점 (喜茶)",
+        best: "치즈 포도 티 (多肉葡萄), 치즈 망고 (芝芝芒芒), 광둥식 말차 라떼",
+        desc: "복잡한 상샤주 긴 거리는 생략하고 용칭팡 중심 골목만 1시간 가볍게 구경. 광둥 전통 타일과 만주창으로 꾸민 喜茶 서관 테마점에서 휴식 추천.",
+        stay: "1시간 내외", see: "언닝루 골목, 수로·카페·소품샵",
+        photo: "Yongqing Fang Guangzhou",
+        move: "디저트 가게에서 디디 약 5분",
+        query: "喜茶 永庆坊"
+      },
+      {
+        time: "15:15", tag: "산책 · 카페", pill: "cafe", dot: "cafe",
+        kind: "유럽풍 근대 건축물 산책 + 민트 단독 스타벅스",
+        title: "샤몐섬 (沙面岛) & 스타벅스 리저브 샤몐점",
+        best: "리저브 핸드드립 커피, 아이스 오트 라떼, 중국 시즌 한정 라떼",
+        desc: "옛 조계지의 유럽식 건물과 큰 나무가 있는 조용한 거리. 광저우에서 가장 예쁜 민트색 단독 건물 스타벅스에서 다리 쉬며 커피 타임.",
+        stay: "50–70분", see: "유럽풍 역사 건축, 민트 스타벅스, 강변 산책",
+        photo: "Shamian Guangzhou",
+        move: "용칭팡에서 디디 약 8분",
+        query: "星巴克臻选 沙面店"
+      },
+      {
+        time: "17:00", tag: "저녁 · 본점", pill: "food", dot: "",
+        kind: "광저우 대표 정통 광둥요리 노포 본점",
+        title: "광저우주가 · 문창 본점 (广州酒家)",
+        best: "문창 닭 (文昌鸡), 구운 거위, 차슈, 마늘 볶음 채소",
+        desc: "정통 광둥식 요리의 자존심. 샤몐섬 산책 후 저녁 시간 맞춰 이동해 식사 후 바로 귀가 (2인 ¥160–300).",
+        move: "샤몐섬에서 디디 약 10분",
+        query: "广州酒家 文昌南路2号",
+        alts: [
+          {
+            name: "화이트 스완 호텔 식당 (白天鹅宾馆)",
+            kind: "5성급 호텔 내 고급 광둥요리 레스토랑",
+            best: "호텔 시그니처 딤섬, 사치마 (萨其马), 광둥식 로스트",
+            desc: "다시 택시 타기 피곤할 때, 샤몐섬 바로 앞 5성급 호텔에서 최상의 위생·분위기로 식사.",
+            query: "白天鹅宾馆 沙面南街1号"
+          },
+          {
+            name: "취위안 ★ (翠园 · 타이쿠후이점) — 숙소 복귀 후",
+            kind: "고급 쇼핑몰 내 광둥요리 특별식 후보",
+            best: "나폴레옹 파이, 차슈, 해산물 요리",
+            desc: "리완에서 일찍 숙소로 돌아와 타이쿠후이에서 편하게 특별식 식사 (2인 ¥300–500).",
+            query: "翠园 太古汇"
+          },
+          {
+            name: "숙소 복귀 후 페이다추 / 녹차식당 / 창라이샤오쥐",
+            kind: "숙소 인근 쇼핑몰 내 깔끔한 식당들",
+            best: "고추 돼지고기 볶음 / 구운 닭 / 소시지 솥밥",
+            desc: "체력 방전 시 톈허 상권으로 먼저 돌아와 실패 없는 쇼핑몰 식당 선택.",
+            query: "正佳广场 天河路228号"
+          }
+        ]
+      },
+      {
+        time: "18:45", tag: "귀가", pill: "", dot: "transit",
+        kind: "호텔 귀가 이동",
+        title: "디디 탑승 후 호텔 복귀",
+        desc: "식당 앞에서 바로 디디를 호출해 편하게 숙소로 복귀.",
+        move: "식당 → 호텔 (디디 약 30~40분)",
+        query: "广州丽呈格芮酒店（天河体育中心太古汇店）"
+      }
+    ]
+  },
+  {
+    code: "DAY 03", date: "12.27", wd: "일",
+    area: "YUEXIU · 웨슈 & 베이징루",
+    title: "공원 핵심코스 & 베이징루 쇼핑몰·티타임",
+    desc: "언덕이 많은 웨슈공원은 서문으로 들어가 오양석상만 짧게 보고, 식사와 카페는 모두 베이징루 대형 쇼핑몰·실내 위주로 해결.",
+    events: [
+      {
+        time: "10:00", tag: "핵심 산책", pill: "sight", dot: "sight", skip: true,
+        kind: "대형 도심 역사 공원 · 상징 조형물 산책",
+        title: "웨슈공원 서문 하차 → 오양석상",
+        desc: "반드시 [서문(西门)]으로 디디 하차! 오양석상까지 가장 평탄하고 짧은 코스(왕복 40~50분)만 보고 바로 하산. 공원 산책이 불필요하면 스킵.",
+        stay: "40–60분", see: "오양석상, 녹지와 호수",
+        photo: "Yuexiu Park",
+        move: "호텔 → 웨슈공원 서문 (디디 약 25분)",
+        query: "越秀公园-西门"
+      },
+      {
+        time: "11:45", tag: "점심 · 쇼핑몰", pill: "food", dot: "",
+        kind: "쇼핑몰 내 대형 광둥식 차찬팅 (뽀짜이판·밀크티)",
+        title: "취이화 레스토랑 (翠华餐厅 · 베이징루 톈허청점)",
+        best: "광둥식 소시지 뽀짜이판 (腊味煲仔饭), 바삭한 연유빵 (奶油猪), 홍콩 밀크티",
+        desc: "로컬 노포 대신 대형 쇼핑몰(Teemall) 내 넓고 깔끔한 매장에서 뽀짜이판 식사 (2인 ¥110–170).",
+        move: "웨슈공원 서문 → 베이징루 톈허청 (디디 약 15분)",
+        query: "翠华餐厅 北京路天河城店",
+        alts: [
+          {
+            name: "점도덕 (点都德 · 베이징루점)",
+            kind: "유명 광둥식 딤섬 대형 체인점",
+            best: "금사 붉은쌀 창펀 (金莎海虾红米肠), 하가우",
+            desc: "뽀짜이판 대기 시 바로 옆 대형 지점으로 이동 (2인 ¥120–220).",
+            query: "点都德 北京路352-354号"
+          },
+          {
+            name: "샤오빙성 (小炳胜 · 베이징루 톈허청점)",
+            kind: "쇼핑몰 내 모던 광둥식 구이·솥밥 식당",
+            best: "크리스피 닭구이, 블랙 차슈, 솥밥",
+            desc: "같은 건물 내 있어 이동 제로 (2인 ¥150–250).",
+            query: "小炳胜 北京路天河城 北京路168号"
+          },
+          {
+            name: "민지 솥밥 (民记煲仔饭) / 광저우주가 주강국제대하점",
+            kind: "로컬 뽀짜이판 노포 / 대형 광둥요리 식당",
+            best: "민지: 계란 소고기 소시지 솥밥 / 광주주가: 문창 닭",
+            desc: "로컬 분위기를 원하면 民记(¥50–90), 깔끔한 대형 식당을 원하면 广州酒家(¥160–300).",
+            query: "广州酒家 珠江国际大厦店 越华路112号"
+          }
+        ]
+      },
+      {
+        time: "13:30", tag: "쇼핑 · 카페", pill: "cafe", dot: "cafe",
+        kind: "프리미엄 찻잎 밀크티 & 베이징루 보행거리",
+        title: "패왕차희 (CHAGEE 霸王茶姬 · 베이징루점)",
+        best: "백아절현 (伯牙绝弦 · 자스민 녹차 밀크티), 화전오룡 (花田乌龙 · 복숭아 우롱)",
+        desc: "베이징루 천년 고도 유적 구경 후, 찻잎 향이 깔끔한 패왕차희에서 티타임. 당도 30~50%(三分糖/五分糖) 추천.",
+        stay: "1.5–2시간 (쇼핑 포함)", see: "고대 도로 유리바닥 유적, 브랜드 매장",
+        photo: "Beijing Road Guangzhou",
+        move: "베이징루 182호 (粤·潮楼 LG층 · 도보 이동)",
+        query: "霸王茶姬 北京路",
+        alts: [
+          {
+            name: "라이후이 커피 (来回咖啡 · 베이징루점)",
+            kind: "광저우 로컬 스페셜티 감성 카페",
+            best: "얼그레이 크림 케이크 (伯爵红茶奶油蛋糕), 아이스 아메리카노/라떼",
+            desc: "조용히 앉아 케이크와 스페셜티 커피를 즐기고 싶을 때 추천.",
+            query: "来回咖啡 北京路"
+          },
+          {
+            name: "바오페스트리 (鲍师傅糕点 · 베이징루 인근)",
+            kind: "중국 인기 베이커리·간식점",
+            best: "해태 육송 샤오베이 (海苔酥松小贝), 에그타르트",
+            desc: "출출할 때 간식 포장용으로 인기.",
+            query: "鲍师傅 北京路"
+          }
+        ]
+      },
+      {
+        time: "16:30", tag: "저녁 · 쇼핑몰", pill: "food", dot: "",
+        kind: "쇼핑몰 내 모던 광둥식 구이·요리 식당",
+        title: "샤오빙성 ★ (小炳胜 · 베이징루 톈허청점)",
+        best: "요구르트 샐러드, 흑돼지 차슈 (黑叉烧), 닭구이, 뚝배기 솥밥",
+        desc: "빙성핀웨이의 세련된 캐주얼 브랜드. 실패 없는 메뉴 구성 (2인 ¥150–250). ※ 숙소 인근 톈허청과 다른 지점.",
+        move: "베이징루 톈허청 내 이동",
+        query: "小炳胜 北京路天河城 北京路168号",
+        alts: [
+          {
+            name: "타오타오쥐 (陶陶居 · 베이징루점)",
+            kind: "보행거리 내 3층 규모 대형 딤섬·구이 식당",
+            best: "하가우, 구운 비둘기 대신 거위구이/차슈, 에그타르트",
+            desc: "점심에 뽀짜이판을 먹었다면 저녁 딤섬·구이 요리로 아주 좋음.",
+            query: "陶陶居 北京路168号"
+          },
+          {
+            name: "녹차식당 (绿茶餐厅 · 오월화광장점)",
+            kind: "쇼핑몰 내 항저우식 가정요리 식당",
+            best: "구운 닭, 돌솥 두부, 허니브레드",
+            desc: "깔끔하고 호불호 없는 대중적 메뉴 (2인 ¥100–180).",
+            query: "绿茶餐厅 五月花广场"
+          },
+          {
+            name: "광저우주가 톈쯔마터우점 / 인기 창펀 (银记肠粉)",
+            kind: "강변 광둥요리 식당 / 쌀롤(창펀) 가벼운 간식",
+            best: "새우 창펀 (鲜虾肠粉), 소고기 창펀",
+            desc: "강변 산책 시 톈쯔마터우점, 간단히 먹고 싶으면 후이푸동루 银记肠粉.",
+            query: "广州酒家 天字码头店 沿江中路233号"
+          }
+        ]
+      },
+      {
+        time: "18:30", tag: "야경", pill: "night", dot: "sight", skip: true,
+        kind: "화려한 금빛 조명이 켜지는 도심 사찰 야경",
+        title: "대불사 (大佛寺) 점등 야경",
+        desc: "저녁 식사 후 바로 옆 대불사 앞마당에서 화려한 황금빛 야경만 15~20분 감상. 화려한 사찰 야경에 흥미 없으면 스킵.",
+        stay: "20–40분", see: "황금빛 야간 조명, 전통 건축",
+        photo: "Dafo Temple Guangzhou",
+        move: "도보 3분",
+        query: "大佛寺 北京路 广州"
+      },
+      {
+        time: "19:15", tag: "귀가", pill: "", dot: "transit",
+        kind: "호텔 귀가 이동",
+        title: "디디 탑승 후 호텔 복귀",
+        desc: "대불사 인근 큰길에서 디디 호출해 숙소 복귀.",
+        move: "베이징루 → 호텔 (디디 약 25~35분)",
+        query: "广州丽呈格芮酒店（天河体育中心太古汇店）"
+      }
+    ]
+  },
+  {
+    code: "DAY 04", date: "12.28", wd: "월",
+    area: "ZHUJIANG · 주장신청",
+    title: "K11 쇼핑몰 · 카페 & 밤의 하이신샤 공원",
+    desc: "오전엔 푹 쉬고 늦게 시작. 공원 바로 앞 쇼핑몰(K11)에서 카페와 저녁을 즐기고, 타워 입장 없이 밤의 평지 공원에서 야경만 예쁘게 보는 날.",
+    events: [
+      {
+        time: "10:30", tag: "브런치", pill: "food", dot: "",
+        kind: "주장신청 내 대형 광둥식 딤섬 식당",
+        title: "점도덕 · 화청루점 (点都德)",
+        best: "금사 붉은쌀 창펀 (金莎红米肠), 하가우, 백합 소스 닭발/갈비찜",
+        desc: "호텔에서 디디로 10분 거리인 주장신청 대표 딤섬집에서 느긋한 아점 (2인 ¥100–200).",
+        move: "호텔 → 화청루 (디디 약 10분)",
+        query: "点都德 花城大道16号",
+        alts: [
+          {
+            name: "창라이샤오쥐 (가오더즈디광장점) / 숙소 인근 브런치",
+            kind: "화청광장 주변 광둥요리 식당 / 숙소 옆 쇼핑몰",
+            best: "거위구이, 소시지 솥밥, 차슈",
+            desc: "딤섬 대신 식사류가 당기면 가오더즈디광장점(高德置地广场春广场4F). 귀찮으면 숙소 옆에서 먹고 오후 이동.",
+            query: "常来小聚 花城大道85号高德置地广场春广场4F"
+          }
+        ]
+      },
+      {
+        time: "12:30", tag: "쇼핑 · 카페", pill: "cafe", dot: "cafe",
+        kind: "아트 복합 쇼핑몰 + 스페셜티 커피 휴식",
+        title: "K11 쇼핑아트센터 & 카페 타임",
+        best: "Manner: 계화 라떼(桂花拿铁)·오트 라떼 / %Arabica: 스페니시 라떼",
+        desc: "하이신샤 공원 바로 앞 감각적인 쇼핑몰. 설치미술 구경 후 K11 및 인접 IGC 몰 내 카페에서 야경 전까지 여유롭게 체력 비축.",
+        stay: "2시간 내외", see: "K11 설치미술, 오페라하우스 외관(선택)",
+        photo: "Guangzhou K11",
+        move: "화청루에서 도보/디디 5분",
+        query: "广州K11购物艺术中心",
+        alts: [
+          {
+            name: "Manner Coffee (K11 / 주장신청 일대)",
+            kind: "가성비 좋은 스페셜티 커피 체인",
+            best: "계화 라떼 (桂花拿铁), 씨솔트 치즈 라떼",
+            desc: "향긋한 계화(금목서) 라떼가 시그니처.",
+            query: "Manner Coffee 珠江新城"
+          },
+          {
+            name: "%Arabica (IGC 몰 / 주장신청) 또는 CHAGEE (화청후이)",
+            kind: "미니멀 스페셜티 카페 / 프리미엄 밀크티",
+            best: "%Arabica: 스페니시 라떼 / CHAGEE: 백아절현",
+            desc: "IGC 몰이나 화청후이 지하 상권에서 편하게 이용 가능.",
+            query: "Arabica 广州天汇广场igc"
+          }
+        ]
+      },
+      {
+        time: "17:30", tag: "저녁 · K11 내", pill: "food", dot: "",
+        kind: "쇼핑몰(K11 B1) 내 인기 후난식 고추볶음 식당",
+        title: "페이다추 · K11점 (费大厨辣椒炒肉)",
+        best: "고추 돼지고기 볶음 (辣椒炒肉), 맑은 미역 완자탕, 대왕 아이스 레몬티",
+        desc: "K11 지하 1층 입점! 야경 보러 나가기 전, 쇼핑몰 안에서 쾌적하게 식사 (2인 ¥100–180). 덜 맵게(少辣) 요청 추천.",
+        move: "K11 아트몰 B1층 (미리 원격 대기 추천)",
+        query: "费大厨辣椒炒肉 广州K11店",
+        alts: [
+          {
+            name: "촨푸인 사천회관 (川府隐 四川会馆 · 마파두부)",
+            kind: "고급 사천요리 레스토랑",
+            best: "마파두부 (麻婆豆腐 · 微辣 少麻一点 요청), 궁바오지딩",
+            desc: "K11에서 도보 5분 거리 고급 사천요리점.",
+            query: "川府隐 四川会馆 冼村路5号凯华国际中心4楼"
+          },
+          {
+            name: "빙성품미 (주장신청점) / 광저우주가 월연화청점",
+            kind: "고급 광둥요리 전문 레스토랑 (특별식 후보)",
+            best: "꿀 차슈, 거위구이, 광둥식 해산물 요리",
+            desc: "마지막 밤을 고급 광둥식 요리로 장식하고 싶을 때 선택.",
+            query: "广州酒家 粤宴花城 临江大道57号"
+          },
+          {
+            name: "숙소 복귀 후 동베이런(꿔바로우) / 녹차식당",
+            kind: "숙소 인근 쇼핑몰/상권 식당",
+            best: "꿔바로우 (锅包肉) / 구운 닭·허니브레드",
+            desc: "야경 보고 숙소 쪽으로 돌아와 편하게 먹고 싶을 때 선택.",
+            query: "东北人 天河南二路36号"
+          }
+        ]
+      },
+      {
+        time: "19:15", tag: "핵심 야경", pill: "night", dot: "sight",
+        kind: "강변 평지 공원 · 광저우타워 정면 야경 스팟",
+        title: "밤의 하이신샤(海心沙) 공원 & 타워 야경",
+        desc: "타워에 들어가지 않고, 어두워진 저녁 K11 바로 앞 공원 평지 산책로에서 강 건너 조명 켜진 광저우타워와 스카이라인 감상.",
+        stay: "30–60분", see: "광저우타워 조명, 주강 강변 야경",
+        photo: "Canton Tower night",
+        move: "K11 아트몰 바로 앞 평지 산책",
+        query: "海心沙亚运公园"
+      },
+      {
+        time: "20:30", tag: "선택", pill: "", dot: "transit", skip: true,
+        kind: "주강 유람선 또는 마지막 쇼핑 후 귀가",
+        title: "주강 야경 유람선 / 톈허 상권 마지막 쇼핑",
+        desc: "쇼핑은 오늘까지 마무리(내일은 개장 전 공항 이동). 체력 여유 시 정자광장·톈허청 들렀다 귀가하거나 바로 호텔에서 짐 정리.",
+        move: "K11 → 호텔 (디디 약 10~15분)",
+        query: "广州丽呈格芮酒店（天河体育中心太古汇店）"
+      }
+    ]
+  },
+  {
+    code: "DAY 05", date: "12.29", wd: "화",
+    area: "DEPARTURE · 귀국",
+    title: "여유로운 공항 이동 및 귀국",
+    desc: "13:20 인천행 항공편. 관광 욕심 없이 아침부터 여유롭게 공항으로 이동하는 귀국 전용 일정.",
+    events: [
+      {
+        time: "07:30", tag: "아침", pill: "", dot: "transit",
+        kind: "호텔 조식 · 체크아웃",
+        title: "호텔 조식 및 체크아웃 마무리",
+        desc: "짐 최종 확인 및 여권·보조배터리(기내 반입) 체크.",
+        move: "호텔 내",
+        query: "广州丽呈格芮酒店（天河体育中心太古汇店）"
+      },
+      {
+        time: "08:30", tag: "이동", pill: "", dot: "transit",
+        kind: "공항 이동 (디디)",
+        title: "체크아웃 후 바이윈 공항 T2 출발",
+        desc: "평일(화요일) 오전 출근 시간대 교통 정체를 고려해 60–90분 넉넉히 잡고 디디 탑승.",
+        move: "호텔 → 공항 T2 (디디 약 60–90분)",
+        query: "广州白云国际机场 T2"
+      },
+      {
+        time: "10:20", tag: "공항", pill: "", dot: "transit",
+        kind: "출국 수속 · 보안검색 · 면세점",
+        title: "탑승 수속 및 출국 심사",
+        desc: "국제선 수속 및 보안검색 후 게이트 인근에서 휴식.",
+        move: "광저우 바이윈 공항 T2",
+        query: "广州白云国际机场 T2"
+      },
+      {
+        time: "13:20", tag: "항공", pill: "night", dot: "transit",
+        kind: "대한항공 직항 귀국편",
+        title: "KE868 광저우 출발 → 인천 T2 17:40 도착",
+        desc: "4박 5일 광저우 커플 여행 마무리.",
+        move: "광저우 T2 → 인천 T2",
+        query: "广州白云国际机场 T2"
+      }
+    ]
+  }
+];
+
+const storage = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+};
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+function amap(q) {
+  return "https://uri.amap.com/search?keyword=" + encodeURIComponent(q) + "&city=%E5%B9%BF%E5%B7%9E";
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+function copyText(s) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(s).then(() => toast("복사됨 · " + s)).catch(() => fallbackCopy(s));
+  } else {
+    fallbackCopy(s);
+  }
+}
+
+function fallbackCopy(s) {
+  const ta = document.createElement("textarea");
+  ta.value = s;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    toast("복사됨 · " + s);
+  } catch {
+    prompt("복사하세요:", s);
+  }
+  document.body.removeChild(ta);
+}
+
+let activeDay = 0;
+let activeMall = "전체";
+
+function updateProgress(dayIdx) {
+  const evs = DAYS[dayIdx].events;
+  let done = 0;
+  evs.forEach((_, j) => { if (storage.get(`gz26v10-d${dayIdx}-e${j}`) === "1") done++; });
+  const pct = evs.length ? Math.round((done / evs.length) * 100) : 0;
+  document.getElementById("progress-fill").style.width = pct + "%";
+  const counter = document.getElementById("day-counter");
+  if (counter) counter.textContent = `${done} / ${evs.length} 완료`;
+}
+
+function renderTabs() {
+  document.getElementById("day-tabs").innerHTML = DAYS.map((d, i) => `
+    <button class="day-pill ${i === activeDay ? "active" : ""}" data-day="${i}">
+      <span class="d-num">${d.code}</span>
+      <span class="d-date">${d.date} ${d.wd}</span>
+    </button>
+  `).join("");
+}
+
+function renderDay(i) {
+  const d = DAYS[i];
+  const mallHTML = d.malls ? `
+    <details class="mall-strip">
+      <summary><span>톈허루 쇼핑몰 도보 코스 (5곳 · 서쪽 방향)</span>${ICONS.chev}</summary>
+      <div class="mall-body">
+        <p class="mall-note">전체 순수 도보 약 15–25분 · 모두 돌 필요 없이 1~2곳 집중 방문 권장</p>
+        ${d.malls.map(m => `
+          <div class="mall-row">
+            <div><b>${esc(m.name)}</b><span>${esc(m.info)}</span></div>
+            <a class="btn sm" target="_blank" rel="noopener" href="${amap(m.query)}">Amap</a>
+          </div>
+        `).join("")}
+      </div>
+    </details>
+  ` : "";
+
+  const cardsHTML = d.events.map((e, j) => {
+    const key = `gz26v10-d${i}-e${j}`;
+    const done = storage.get(key) === "1";
+
+    const metas = [];
+    if (e.move) metas.push(`<span class="meta-item">${ICONS.car}<span>${esc(e.move)}</span></span>`);
+    if (e.stay) metas.push(`<span class="meta-item">${ICONS.clock}<span>체류 ${esc(e.stay)}</span></span>`);
+    if (e.see) metas.push(`<span class="meta-item">${ICONS.eye}<span>${esc(e.see)}</span></span>`);
+
+    return `
+      <article class="event-card ${done ? "is-done" : ""}" id="ev-${i}-${j}">
+        <div class="ev-head">
+          <div class="ev-left">
+            <span class="ev-time">${esc(e.time)}</span>
+            <span class="ev-pill ${e.pill || ""}">${esc(e.tag)}</span>
+            ${e.skip ? `<span class="ev-pill skip">스킵 가능</span>` : ""}
+          </div>
+          <button class="check-btn ${done ? "checked" : ""}" data-toggle="${i}-${j}">
+            ${done ? "✓ 완료" : "완료/스킵"}
+          </button>
+        </div>
+
+        <h3 class="ev-title">${esc(e.title)}</h3>
+        <div class="kind-line"><span class="kind-dot ${e.dot || ""}"></span>${esc(e.kind)}</div>
+        ${e.best ? `<div class="best-box ${e.pill === "cafe" ? "cafe-best" : ""}"><b>BEST</b>${esc(e.best)}</div>` : ""}
+        <p class="ev-desc">${esc(e.desc)}</p>
+
+        ${metas.length ? `<div class="meta-grid">${metas.join("")}</div>` : ""}
+
+        <div class="btn-row">
+          <a class="btn solid" target="_blank" rel="noopener" href="${amap(e.query)}">${ICONS.pin} Amap</a>
+          <button class="btn" data-copy="${esc(e.query)}">${ICONS.copy} 중국어</button>
+          ${e.photo ? `<a class="btn" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=${encodeURIComponent(e.photo)}">${ICONS.photo} 사진</a>` : ""}
+        </div>
+
+        ${e.alts ? `
+          <details class="alt-drawer">
+            <summary><span>동선 내 대안 ${e.pill === "cafe" ? "카페·티" : "식당"} ${e.alts.length}곳 보기</span>${ICONS.chev}</summary>
+            <div class="alt-list">
+              ${e.alts.map(a => `
+                <div class="alt-card">
+                  <div class="alt-head">${esc(a.name)}</div>
+                  <span class="alt-kind">${esc(a.kind)}</span>
+                  ${a.best ? `<div class="alt-best"><b>BEST</b>${esc(a.best)}</div>` : ""}
+                  <p class="alt-desc">${esc(a.desc)}</p>
+                  <div class="btn-row">
+                    <a class="btn sm" target="_blank" rel="noopener" href="${amap(a.query)}">${ICONS.pin} Amap</a>
+                    <button class="btn sm" data-copy="${esc(a.query)}">${ICONS.copy} 중국어</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </details>
+        ` : ""}
+      </article>
+    `;
+  }).join("");
+
+  document.getElementById("day-view").innerHTML = `
+    <div class="day-intro">
+      <div class="day-intro-top">
+        <span class="day-kicker">${esc(d.area)}</span>
+        <span class="day-counter" id="day-counter"></span>
+      </div>
+      <h2>${esc(d.title)}</h2>
+      <p>${esc(d.desc)}</p>
+    </div>
+    ${mallHTML}
+    <div class="timeline">${cardsHTML}</div>
+  `;
+  updateProgress(i);
+}
+
+/* ── Nearby Mall Spots (Main Page) ── */
+function renderNearby() {
+  const malls = ["전체", "타이쿠후이", "정자광장", "파크센트럴", "톈허청"];
+  document.getElementById("mall-filter").innerHTML = malls.map(m => `
+    <button class="mf-btn ${m === activeMall ? "active" : ""}" data-mall="${m}">${m}</button>
+  `).join("");
+
+  const list = activeMall === "전체" ? NEARBY_SPOTS : NEARBY_SPOTS.filter(s => s.mall === activeMall);
+  document.getElementById("nearby-grid").innerHTML = list.map(s => `
+    <div class="spot-card">
+      <div>
+        <div class="spot-top">
+          <span class="spot-mall">${esc(s.mall)}</span>
+          <span class="ev-pill ${s.pill}">${esc(s.type)}</span>
+        </div>
+        <h3 class="spot-name">${esc(s.name)}</h3>
+        <div class="spot-menu"><b>BEST</b>${esc(s.best)}</div>
+        <p class="spot-note">${esc(s.note)}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn sm solid" target="_blank" rel="noopener" href="${amap(s.query)}">${ICONS.pin} Amap</a>
+        <button class="btn sm" data-copy="${esc(s.query)}">${ICONS.copy} 복사</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ── Bottom Sheets ── */
+const sheet = document.getElementById("sheet");
+const backdrop = document.getElementById("backdrop");
+
+function openSheet(type) {
+  const titleEl = document.getElementById("sheet-title");
+  const bodyEl = document.getElementById("sheet-body");
+
+  if (type === "taxi") {
+    titleEl.textContent = "택시 기사님께 보여주기 · 숙소";
+    bodyEl.innerHTML = `
+      <div class="big-card">
+        <div class="bento-kicker" style="color:var(--accent)">HOTEL ADDRESS</div>
+        <div class="big-cn">请去 广州丽呈格芮酒店<br>（天河体育中心太古汇店）</div>
+        <div class="big-kr">그란디 레전 호텔 (타이쿠후이 / 시파이차오 인근)으로 가주세요.</div>
+        <div class="btn-row">
+          <a class="btn solid" target="_blank" rel="noopener" href="${amap('广州丽呈格芮酒店（天河体育中心太古汇店）')}">${ICONS.pin} Amap 열기</a>
+          <button class="btn" data-copy="广州丽呈格芮酒店（天河体育中心太古汇店）">${ICONS.copy} 주소 복사</button>
+        </div>
+      </div>
+      <div class="big-card">
+        <div class="bento-kicker" style="color:var(--muted)">AIRPORT TERMINAL 2</div>
+        <div class="big-cn">广州白云国际机场 T2航站楼</div>
+        <div class="big-kr">광저우 바이윈 국제공항 제2터미널 (12/29 KE868)</div>
+        <div class="btn-row">
+          <a class="btn" target="_blank" rel="noopener" href="${amap('广州白云国际机场 T2')}">${ICONS.pin} Amap</a>
+          <button class="btn" data-copy="广州白云国际机场 T2">${ICONS.copy} 복사</button>
+        </div>
+      </div>
+    `;
+  } else if (type === "phrases") {
+    titleEl.textContent = "식당·카페 주문 중국어 (화면 보여주기)";
+    const phrases = [
+      { tag: "페이다추 추천", cn: "少辣，少放一点油，谢谢。", kr: "덜 맵게, 기름은 조금만 적어 주세요." },
+      { tag: "마파두부 추천", cn: "麻婆豆腐，微辣，少麻一点，谢谢。", kr: "마파두부는 조금만 맵게, 얼얼한 맛(마라)은 약하게 해주세요." },
+      { tag: "밀크티 당도·얼음", cn: "少冰，三分糖，谢谢。", kr: "얼음 적게, 당도 30%(덜 달게)로 해주세요." },
+      { tag: "고수 빼기", cn: "不要香菜，谢谢。", kr: "고수는 빼주세요, 감사합니다." },
+      { tag: "웨이팅 확인", cn: "请问两位大概要等多久？", kr: "2명인데 대략 얼마나 기다려야 하나요?" }
+    ];
+    bodyEl.innerHTML = phrases.map(p => `
+      <div class="big-card">
+        <div class="bento-kicker" style="color:var(--accent)">${p.tag}</div>
+        <div class="big-cn">${p.cn}</div>
+        <div class="big-kr">${p.kr}</div>
+        <button class="btn sm" data-copy="${esc(p.cn)}">${ICONS.copy} 문구 복사</button>
+      </div>
+    `).join("");
+  } else if (type === "checklist") {
+    titleEl.textContent = "출발 전 체크리스트 & 실전 팁";
+    const todoItems = REMINDERS.map(r => {
+      const dt = new Date(START_DATE + "T00:00:00Z");
+      dt.setUTCDate(dt.getUTCDate() - r.leadDays);
+      return { ...r, deadline: dt.toISOString().slice(0, 10) };
+    }).sort((a, b) => a.deadline.localeCompare(b.deadline));
+
+    bodyEl.innerHTML = `
+      <div class="big-card" style="padding:4px 14px">
+        ${todoItems.map((r, idx) => {
+          const checked = storage.get("gz26v10-todo-" + idx) === "1";
+          return `
+            <label class="todo-item">
+              <input type="checkbox" data-todo="${idx}" ${checked ? "checked" : ""}>
+              <div><span class="deadline-tag">${r.deadline}</span>${esc(r.item)}</div>
+            </label>
+          `;
+        }).join("")}
+      </div>
+      <div class="big-card" style="font-size:12.5px;color:var(--ink-2);line-height:1.68">
+        • <b>날씨:</b> 12월 말 선선한 건기(낮 18–22°C, 밤 10–14°C). 실내 난방이 약해 경량 패딩·가디건 필수.<br>
+        • <b>원격 줄서기:</b> 페이다추·아마수작·도도거·점도덕·빙승은 30~40분 전 위챗/알리페이 원격 대기(<code>取号</code>) 권장.<br>
+        • <b>디디 핀:</b> 공원·쇼핑몰은 반드시 구체적 게이트(예: <code>越秀公园-西门</code>)로 호출.
+      </div>
+    `;
+  }
+
+  backdrop.classList.add("open");
+  sheet.classList.add("open");
+  sheet.setAttribute("aria-hidden", "false");
+}
+
+function closeSheet() {
+  backdrop.classList.remove("open");
+  sheet.classList.remove("open");
+  sheet.setAttribute("aria-hidden", "true");
+}
+
+/* ── Event Delegation ── */
+document.addEventListener("click", e => {
+  const tab = e.target.closest("[data-day]");
+  if (tab) {
+    activeDay = Number(tab.dataset.day);
+    renderTabs();
+    renderDay(activeDay);
+    const navTop = document.querySelector(".sticky-nav").offsetTop;
+    if (window.scrollY > navTop) window.scrollTo({ top: navTop, behavior: "smooth" });
+    return;
+  }
+
+  const mf = e.target.closest("[data-mall]");
+  if (mf) {
+    activeMall = mf.dataset.mall;
+    renderNearby();
+    return;
+  }
+
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    copyText(copyBtn.dataset.copy);
+    return;
+  }
+
+  const toggleBtn = e.target.closest("[data-toggle]");
+  if (toggleBtn) {
+    const [di, ei] = toggleBtn.dataset.toggle.split("-").map(Number);
+    const key = `gz26v10-d${di}-e${ei}`;
+    const next = storage.get(key) !== "1";
+    storage.set(key, next ? "1" : "0");
+    const card = document.getElementById(`ev-${di}-${ei}`);
+    if (card) card.classList.toggle("is-done", next);
+    toggleBtn.classList.toggle("checked", next);
+    toggleBtn.textContent = next ? "✓ 완료" : "완료/스킵";
+    updateProgress(di);
+    return;
+  }
+
+  const sheetBtn = e.target.closest("[data-sheet]");
+  if (sheetBtn) {
+    openSheet(sheetBtn.dataset.sheet);
+    return;
+  }
+});
+
+document.addEventListener("change", e => {
+  if (e.target.matches("[data-todo]")) {
+    storage.set("gz26v10-todo-" + e.target.dataset.todo, e.target.checked ? "1" : "0");
+  }
+});
+
+backdrop.addEventListener("click", closeSheet);
+document.getElementById("sheet-close").addEventListener("click", closeSheet);
+
+renderTabs();
+renderDay(0);
+renderNearby();
+</script>
+</body>
+</html>

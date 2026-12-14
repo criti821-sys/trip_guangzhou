@@ -532,7 +532,63 @@ button, a {
 .alt-drawer summary::-webkit-details-marker { display: none; }
 .alt-drawer summary .chev { transition: transform 0.2s ease; }
 .alt-drawer[open] summary .chev { transform: rotate(180deg); }
+.alt-tabs {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  margin-top: 10px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.alt-tabs::-webkit-scrollbar { display: none; }
+.alt-tab {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+.alt-tab.active {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: #FFFFFF;
+}
+.alt-card.hidden { display: none; }
 .alt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+/* Segmented Type Toggle for Nearby Spots */
+.type-seg {
+  display: inline-flex;
+  background: #E9E6DE;
+  padding: 3px;
+  border-radius: 12px;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.seg-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(17,19,21,0.1);
+}
 .alt-card {
   background: var(--surface-2);
   border: 1px solid var(--line);
@@ -897,10 +953,10 @@ button, a {
   <div class="masthead-inner">
     <div class="eyebrow-row">
       <span class="eyebrow">GUANGZHOU · COUPLE EDITION</span>
-      <span class="issue-tag">4N 5D · DEC 2026</span>
+      <span class="issue-tag">4N 5D · DEC 2026 · v11</span>
     </div>
     <h1>Guangzhou<span>.</span></h1>
-    <p class="masthead-sub">2026.12.25(금) — 12.29(화) · 도보 최소화(디디 중심) · 광저우 100년 노포·원림주가 + MZ 감성 카페/디저트 · 대안 식당 완비</p>
+    <p class="masthead-sub">2026.12.25(금) — 12.29(화) · 도보 최소화(디디 중심) · 광저우 100년 노포·원림주가 + 유명 카페/티 · 대안 식당 완비</p>
 
     <div class="bento-top">
       <div class="bento-dark">
@@ -967,6 +1023,7 @@ button, a {
     </div>
   </div>
   <p class="sec-sub">그란디 레전 호텔 기준 도보·디디 5분권 4대 쇼핑몰 리스트 (필터로 골라보세요)</p>
+  <div class="type-seg" id="type-seg"></div>
   <div class="mall-filter" id="mall-filter"></div>
   <div class="spot-grid" id="nearby-grid"></div>
   <p style="font-size:12px;color:var(--muted);margin:10px 2px 0">추가 탐색 후보: 루위(炉鱼 · 생선구이), 타이얼(太二酸菜鱼 · 쏸차이위), 시베이(西贝莜面村 · 서북 가정식)</p>
@@ -1040,9 +1097,7 @@ const NEARBY_SPOTS = [
   { mall: "파크센트럴", type: "식당", pill: "food", name: "창라이샤오쥐 (常来小聚)", best: "광둥식 소시지 솥밥, 숯불 거위구이, 갑오징어 완자", note: "2인 ¥100–200 · L2층 L217호", query: "常来小聚 天环广场" },
   { mall: "파크센트럴", type: "카페·티", pill: "cafe", name: "아마수작 (阿嬷手作)", best: "타로 모찌 밀크티(打·米麻薯), 흑당 펄 밀크티", note: "B2층 B258호 · 식사 전 미리 주문 추천", query: "阿嬷手作 天环广场" },
   { mall: "톈허청", type: "식당", pill: "food", name: "녹차식당 (绿茶餐厅)", best: "구운 닭(绿茶烤鸡), 돌솥 두부, 허니브레드", note: "2인 ¥100–180 · 와이포지아 유사 항저우식", query: "绿茶餐厅 天河城" },
-  { mall: "톈허청", type: "식당", pill: "food", name: "페이다추 (费大厨)", best: "고추 돼지고기 볶음, 대왕 레몬티", note: "2인 ¥100–180 · 정자광장 대기 시 대안", query: "费大厨 天河城" },
-  { mall: "류윈샤오취", type: "MZ 디저트", pill: "cafe", name: "BanCake (반케이크)", best: "나폴레옹 밀푀유 케이크 (拿破仑千层蛋糕), 피스타치오 크림", note: "광저우 MZ 성지 류윈샤오취 · 수제 밀푀유 전문", query: "BanCake 六运小区" },
-  { mall: "류윈샤오취", type: "MZ 카페", pill: "cafe", name: "ChillChill / Lock Chuck", best: "시그니처 크림 라떼, 비주얼 케이크, 수제 와플", note: "정자광장·톈허청 바로 맞은편 감성 골목 카페", query: "六运小区 咖啡" }
+  { mall: "톈허청", type: "식당", pill: "food", name: "페이다추 (费大厨)", best: "고추 돼지고기 볶음, 대왕 레몬티", note: "2인 ¥100–180 · 정자광장 대기 시 대안", query: "费大厨 天河城" }
 ];
 
 const DAYS = [
@@ -1094,18 +1149,11 @@ const DAYS = [
             query: "喜茶 太古汇"
           },
           {
-            name: "BanCake · 류윈샤오취 (六运小区)",
-            kind: "MZ 인기 감성 디저트 · 나폴레옹 밀푀유 전문",
-            best: "나폴레옹 밀푀유 케이크 (拿破仑千层蛋糕), 딸기/피스타치오",
-            desc: "정자광장 바로 맞은편 '광저우의 연남동' 류윈샤오취 골목의 대표 디저트 맛집.",
-            query: "BanCake 六运小区"
-          },
-          {
-            name: "ChillChill / Lock Chuck Coffee (류윈샤오취)",
-            kind: "MZ 감성 인디 카페 · 케이크 & 스페셜티 커피",
-            best: "시그니처 크림 라떼, 비주얼 케이크, 애프터눈 티",
-            desc: "프랜차이즈 대신 예쁜 인테리어와 사진 찍기 좋은 로컬 카페를 원할 때 추천.",
-            query: "ChillChill 六运小区"
+            name: "%Arabica (타이쿠후이 / 파크센트럴 인근)",
+            kind: "미니멀 스페셜티 커피",
+            best: "스페니시 라떼 (西班牙拿铁), 교토 라떼",
+            desc: "밀크티보다 깔끔하고 고소한 라떼가 당길 때 추천.",
+            query: "Arabica 广州太古汇"
           }
         ]
       },
@@ -1238,16 +1286,7 @@ const DAYS = [
         stay: "1시간 내외", see: "언닝루 골목, 수로·카페·소품샵",
         photo: "Yongqing Fang Guangzhou",
         move: "디저트 가게에서 디디 약 5분",
-        query: "喜茶 永庆坊",
-        alts: [
-          {
-            name: "지지자오 빙실 (急急脚花式冰室 · 용칭팡 인근)",
-            kind: "MZ 인기 광저우 로컬 레트로 감성 카페",
-            best: "광저우식 아이스 라떼, 레몬티, 버터 토스트",
-            desc: "프랜차이즈 대신 광저우 젊은이들이 사진 찍으러 가는 힙한 로컬 레트로 카페.",
-            query: "急急脚花式冰室 永庆坊"
-          }
-        ]
+        query: "喜茶 永庆坊"
       },
       {
         time: "15:15", tag: "산책 · 카페", pill: "cafe", dot: "cafe",
@@ -1479,13 +1518,6 @@ const DAYS = [
             query: "Manner Coffee 珠江新城"
           },
           {
-            name: "UN bookcafe (联合书店 · 가오더즈디광장)",
-            kind: "MZ 감성 독립서점 & 북카페",
-            best: "핸드드립 커피, 티라미수·케이크류",
-            desc: "K11 바로 인근. 조용하고 감각적인 서점 공간에서 여유롭게 쉬어가기 좋은 곳.",
-            query: "联合书店 珠江新城"
-          },
-          {
             name: "%Arabica (IGC 몰 / 주장신청) 또는 CHAGEE (화청후이)",
             kind: "미니멀 스페셜티 카페 / 프리미엄 밀크티",
             best: "%Arabica: 스페니시 라떼 / CHAGEE: 백아절현",
@@ -1635,6 +1667,11 @@ function fallbackCopy(s) {
 
 let activeDay = 0;
 let activeMall = "전체";
+let activeType = "전체";
+
+function shortTabLabel(name) {
+  return name.split("(")[0].replace(/★/g, "").trim();
+}
 
 function updateProgress(dayIdx) {
   const evs = DAYS[dayIdx].events;
@@ -1708,11 +1745,19 @@ function renderDay(i) {
         </div>
 
         ${e.alts ? `
-          <details class="alt-drawer">
+          <details class="alt-drawer" data-drawer="${i}-${j}">
             <summary><span>동선 내 대안 ${e.pill === "cafe" ? "카페·티" : "식당"} ${e.alts.length}곳 보기</span>${ICONS.chev}</summary>
+            ${e.alts.length > 1 ? `
+              <div class="alt-tabs" role="tablist">
+                ${e.alts.map((a, ai) => `
+                  <button class="alt-tab ${ai === 0 ? "active" : ""}" data-alt-tab="${i}-${j}:${ai}">${esc(shortTabLabel(a.name))}</button>
+                `).join("")}
+                <button class="alt-tab" data-alt-tab="${i}-${j}:all">전체 (${e.alts.length})</button>
+              </div>
+            ` : ""}
             <div class="alt-list">
-              ${e.alts.map(a => `
-                <div class="alt-card">
+              ${e.alts.map((a, ai) => `
+                <div class="alt-card ${e.alts.length > 1 && ai !== 0 ? "hidden" : ""}" data-alt-idx="${ai}">
                   <div class="alt-head">${esc(a.name)}</div>
                   <span class="alt-kind">${esc(a.kind)}</span>
                   ${a.best ? `<div class="alt-best"><b>BEST</b>${esc(a.best)}</div>` : ""}
@@ -1747,12 +1792,24 @@ function renderDay(i) {
 
 /* ── Nearby Mall Spots (Main Page) ── */
 function renderNearby() {
-  const malls = ["전체", "타이쿠후이", "정자광장", "파크센트럴", "톈허청", "류윈샤오취"];
+  const types = ["전체", "식당", "카페·티"];
+  document.getElementById("type-seg").innerHTML = types.map(t => `
+    <button class="seg-btn ${t === activeType ? "active" : ""}" data-type="${t}">${t}</button>
+  `).join("");
+
+  const malls = ["전체", "타이쿠후이", "정자광장", "파크센트럴", "톈허청"];
   document.getElementById("mall-filter").innerHTML = malls.map(m => `
     <button class="mf-btn ${m === activeMall ? "active" : ""}" data-mall="${m}">${m}</button>
   `).join("");
 
-  const list = activeMall === "전체" ? NEARBY_SPOTS : NEARBY_SPOTS.filter(s => s.mall === activeMall);
+  const list = NEARBY_SPOTS.filter(s =>
+    (activeType === "전체" || s.type === activeType) &&
+    (activeMall === "전체" || s.mall === activeMall)
+  );
+  if (!list.length) {
+    document.getElementById("nearby-grid").innerHTML = `<div class="editorial-card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;margin:0">해당 쇼핑몰에 등록된 ${esc(activeType)} 항목이 없습니다.</div>`;
+    return;
+  }
   document.getElementById("nearby-grid").innerHTML = list.map(s => `
     <div class="spot-card">
       <div>
@@ -1870,10 +1927,30 @@ document.addEventListener("click", e => {
     return;
   }
 
+  const tf = e.target.closest("[data-type]");
+  if (tf) {
+    activeType = tf.dataset.type;
+    renderNearby();
+    return;
+  }
+
   const mf = e.target.closest("[data-mall]");
   if (mf) {
     activeMall = mf.dataset.mall;
     renderNearby();
+    return;
+  }
+
+  const altTab = e.target.closest("[data-alt-tab]");
+  if (altTab) {
+    const [drawerId, target] = altTab.dataset.altTab.split(":");
+    const drawer = document.querySelector(`[data-drawer="${drawerId}"]`);
+    if (drawer) {
+      drawer.querySelectorAll(".alt-tab").forEach(b => b.classList.toggle("active", b === altTab));
+      drawer.querySelectorAll(".alt-card").forEach(c => {
+        c.classList.toggle("hidden", target !== "all" && c.dataset.altIdx !== target);
+      });
+    }
     return;
   }
 

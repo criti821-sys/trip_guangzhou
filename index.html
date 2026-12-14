@@ -980,7 +980,7 @@ button, a {
   <div class="masthead-inner">
     <div class="eyebrow-row">
       <span class="eyebrow">GUANGZHOU · COUPLE EDITION</span>
-      <span class="issue-tag">4N 5D · DEC 2026 · v17</span>
+      <span class="issue-tag">4N 5D · DEC 2026 · v18</span>
     </div>
     <h1>Guangzhou<span>.</span></h1>
     <p class="masthead-sub">2026.12.25(금) — 12.29(화) · 도보 최소화(디디 중심) · 광저우 100년 노포·원림주가 + 유명 카페/티 · 대안 식당 완비</p>
@@ -1125,8 +1125,8 @@ const NEARBY_SPOTS = [
   { mall: "파크센트럴", type: "카페·티", pill: "cafe", name: "아마수작 (阿嬷手作)", best: "타로 모찌 밀크티(打·米麻薯), 흑당 펄 밀크티", note: "B2층 B258호 · 식사 전 미리 주문 추천", query: "阿嬷手作 天环广场" },
   { mall: "톈허청", type: "식당", pill: "food", name: "녹차식당 (绿茶餐厅)", best: "구운 닭(绿茶烤鸡), 돌솥 두부, 허니브레드", note: "2인 ¥100–180 · 와이포지아 유사 항저우식", query: "绿茶餐厅 天河城" },
   { mall: "톈허청", type: "식당", pill: "food", name: "페이다추 (费大厨)", best: "고추 돼지고기 볶음, 대왕 레몬티", note: "2인 ¥100–180 · 정자광장 대기 시 대안", query: "费大厨 天河城" },
-  { mall: "주변 카페", type: "카페·티", pill: "cafe", name: "FaFa (育蕾小区店)", best: "수제 케이크(手作蛋糕), 시그니처 음료(特调饮品)", note: "12:00–19:00 · 1인 ¥55 · 牛小灶 옆 골목 10m 직진 후 우회전 끝", query: "FaFa 育蕾小区店" },
-  { mall: "주변 카페", type: "카페·티", pill: "cafe", name: "chuchulab 일본식 쇼트케이크 (领展广场店)", best: "일본식 생크림 쇼트케이크(日式短蛋糕) · 신선한 과일·적당한 당도", note: "10:00–22:00 · 1인 ¥43 · 领展广场 1층 동북문 (저녁 포장 가능)", query: "chuchulab 天河领展广场店" }
+  { mall: "주변 카페 · DAY 1·4", type: "카페·티", pill: "cafe", name: "FaFa (育蕾小区店)", best: "수제 케이크(手作蛋糕), 시그니처 음료(特调饮品)", note: "12:00–19:00 · 1인 ¥55 · 牛小灶 옆 골목 10m 직진 후 우회전 끝", query: "FaFa 育蕾小区店" },
+  { mall: "주변 카페 · DAY 4", type: "카페·티", pill: "cafe", name: "chuchulab 일본식 쇼트케이크 (领展广场店)", best: "일본식 생크림 쇼트케이크(日式短蛋糕) · 신선한 과일·적당한 당도", note: "10:00–22:00 · 1인 ¥43 · 领展广场 1층 동북문 (저녁 포장 가능)", query: "chuchulab 天河领展广场店" }
 ];
 
 const DAYS = [
@@ -1932,7 +1932,7 @@ function renderNearby() {
 
   const list = NEARBY_SPOTS.filter(s =>
     (activeType === "전체" || s.type === activeType) &&
-    (activeMall === "전체" || s.mall === activeMall)
+    (activeMall === "전체" || s.mall === activeMall || s.mall.startsWith(activeMall))
   );
   if (!list.length) {
     document.getElementById("nearby-grid").innerHTML = `<div class="editorial-card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;margin:0">해당 쇼핑몰에 등록된 ${esc(activeType)} 항목이 없습니다.</div>`;

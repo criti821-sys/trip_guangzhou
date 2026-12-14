@@ -486,6 +486,23 @@ button, a {
 }
 .meta-item { display: inline-flex; align-items: center; gap: 5px; }
 .meta-item svg { width: 13px; height: 13px; color: var(--muted); flex-shrink: 0; }
+.ev-route {
+  background: var(--blue-soft);
+  border: 1px solid #D3E1F5;
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 11px;
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.ev-route b {
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 2px;
+}
 
 /* Buttons */
 .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -963,7 +980,7 @@ button, a {
   <div class="masthead-inner">
     <div class="eyebrow-row">
       <span class="eyebrow">GUANGZHOU · COUPLE EDITION</span>
-      <span class="issue-tag">4N 5D · DEC 2026 · v12</span>
+      <span class="issue-tag">4N 5D · DEC 2026 · v17</span>
     </div>
     <h1>Guangzhou<span>.</span></h1>
     <p class="masthead-sub">2026.12.25(금) — 12.29(화) · 도보 최소화(디디 중심) · 광저우 100년 노포·원림주가 + 유명 카페/티 · 대안 식당 완비</p>
@@ -1107,7 +1124,9 @@ const NEARBY_SPOTS = [
   { mall: "파크센트럴", type: "식당", pill: "food", name: "창라이샤오쥐 (常来小聚)", best: "광둥식 소시지 솥밥, 숯불 거위구이, 갑오징어 완자", note: "2인 ¥100–200 · L2층 L217호", query: "常来小聚 天环广场" },
   { mall: "파크센트럴", type: "카페·티", pill: "cafe", name: "아마수작 (阿嬷手作)", best: "타로 모찌 밀크티(打·米麻薯), 흑당 펄 밀크티", note: "B2층 B258호 · 식사 전 미리 주문 추천", query: "阿嬷手作 天环广场" },
   { mall: "톈허청", type: "식당", pill: "food", name: "녹차식당 (绿茶餐厅)", best: "구운 닭(绿茶烤鸡), 돌솥 두부, 허니브레드", note: "2인 ¥100–180 · 와이포지아 유사 항저우식", query: "绿茶餐厅 天河城" },
-  { mall: "톈허청", type: "식당", pill: "food", name: "페이다추 (费大厨)", best: "고추 돼지고기 볶음, 대왕 레몬티", note: "2인 ¥100–180 · 정자광장 대기 시 대안", query: "费大厨 天河城" }
+  { mall: "톈허청", type: "식당", pill: "food", name: "페이다추 (费大厨)", best: "고추 돼지고기 볶음, 대왕 레몬티", note: "2인 ¥100–180 · 정자광장 대기 시 대안", query: "费大厨 天河城" },
+  { mall: "주변 카페", type: "카페·티", pill: "cafe", name: "FaFa (育蕾小区店)", best: "수제 케이크(手作蛋糕), 시그니처 음료(特调饮品)", note: "12:00–19:00 · 1인 ¥55 · 牛小灶 옆 골목 10m 직진 후 우회전 끝", query: "FaFa 育蕾小区店" },
+  { mall: "주변 카페", type: "카페·티", pill: "cafe", name: "chuchulab 일본식 쇼트케이크 (领展广场店)", best: "일본식 생크림 쇼트케이크(日式短蛋糕) · 신선한 과일·적당한 당도", note: "10:00–22:00 · 1인 ¥43 · 领展广场 1층 동북문 (저녁 포장 가능)", query: "chuchulab 天河领展广场店" }
 ];
 
 const DAYS = [
@@ -1194,6 +1213,14 @@ const DAYS = [
             query: "喜茶 太古汇"
           },
           {
+            name: "FaFa (育蕾小区店 · 감성 수제 케이크)",
+            kind: "로컬 수제 케이크 & 시그니처 음료 카페 (12:00–19:00)",
+            best: "수제 케이크 (手作蛋糕), 시그니처 음료 (特调饮品) · 1인 약 ¥55",
+            route: "정자광장·파크센트럴 남쪽 길 건너(디디 3분/도보 10분) · 길찾기: 牛小灶(뉴샤오자오) 옆 골목으로 단지 진입 → 10m 직진 → 우회전 끝",
+            desc: "사진 찍기 좋은 로컬 카페. 19시 마감이므로 18시 저녁 식사 전 티타임에 방문 추천.",
+            query: "FaFa 育蕾小区店"
+          },
+          {
             name: "%Arabica (타이쿠후이 / 파크센트럴 인근)",
             kind: "미니멀 스페셜티 커피",
             best: "스페니시 라떼 (西班牙拿铁), 교토 라떼",
@@ -1272,6 +1299,7 @@ const DAYS = [
         stay: "50–60분", see: "지붕 도자기 조각, 목조·석조 공예",
         photo: "Chen Clan Ancestral Hall",
         move: "관람 후 입구에서 바로 디디 호출",
+        route: "하차: 陈家祠(천씨서원 정문/광장 인근) → 사당 내부 평지 관람(계단 적음) → 탑승: 정문 앞 큰길에서 디디 호출(약 40~60분)",
         query: "陈家祠 广州"
       },
       {
@@ -1332,6 +1360,7 @@ const DAYS = [
         stay: "1시간 내외", see: "언닝루 골목, 수로·카페·소품샵",
         photo: "Yongqing Fang Guangzhou",
         move: "디저트 가게에서 디디 약 5분",
+        route: "하차: 永庆坊牌坊(용칭팡 입구) → 언닝루 골목 → 이소룡 생가(외관) → 달다리(月亮桥) → 종서각 → 희차 서관점 → 탑승: 인근 큰길(恩宁路)에서 디디 호출",
         query: "喜茶 永庆坊"
       },
       {
@@ -1343,6 +1372,7 @@ const DAYS = [
         stay: "50–70분", see: "유럽풍 역사 건축, 민트 스타벅스, 강변 산책",
         photo: "Shamian Guangzhou",
         move: "용칭팡에서 디디 약 8분",
+        route: "하차: 沙面北街(섬 안쪽 진입) → 민트 스타벅스 리저브 → 샤몐대가 유럽풍 건물 → 루르드 성모당 → 주강 강변 산책로 → 탑승: 강변/섬 북측 도로에서 디디 호출",
         query: "星巴克臻选 沙面店"
       },
       {
@@ -1401,6 +1431,7 @@ const DAYS = [
         stay: "40–60분", see: "오양석상, 녹지와 호수",
         photo: "Yuexiu Park",
         move: "호텔 → 웨슈공원 서문 (디디 약 25분)",
+        route: "하차: 越秀公园-西门(서문) → 평탄한 산책로 따라 직진(약 10분) → 오양석상(五羊石像) 관람 → 진해루(계단 많음) 생략 후 서문으로 원점 복귀 → 탑승: 서문 앞 디디 호출",
         query: "越秀公园-西门"
       },
       {
@@ -1474,6 +1505,17 @@ const DAYS = [
         ]
       },
       {
+        time: "15:00", tag: "선택 · 힙플", pill: "sight", dot: "sight", skip: true,
+        kind: "붉은 벽돌 양옥 · 편집샵 & 로컬 스페셜티 카페 골목",
+        title: "동산커우 (东山口 · 먀오첸시제/쉬구위안루)",
+        desc: "'광저우의 성수동·한남동'이라 불리는 붉은 벽돌 주택가 감성 골목. 야외 골목 구경이 귀찮으면 스킵하고 베이징루 쇼핑몰에서 쉬셔도 됩니다. (디디 하차 추천: 庙前西街 또는 恤孤院路)",
+        stay: "1–1.5시간", see: "붉은 벽돌 양옥, 독립 편집샵, 스페셜티 카페",
+        photo: "Dongshankou Guangzhou",
+        move: "베이징루 → 동산커우 (디디 약 10~15분) · 호텔 귀가도 디디 10~15분",
+        route: "하차: 庙前西街(먀오첸시제) → 편집샵 골목 → 恤孤院路(쉬구위안루) 붉은 벽돌 양옥 거리 산책 → 탑승: 동산커우 큰길에서 디디 호출(약 60~90분)",
+        query: "东山口 庙前西街"
+      },
+      {
         time: "16:30", tag: "저녁 · 쇼핑몰", pill: "food", dot: "",
         kind: "쇼핑몰 내 모던 광둥식 구이·요리 식당",
         title: "샤오빙성 ★ (小炳胜 · 베이징루 톈허청점)",
@@ -1482,6 +1524,14 @@ const DAYS = [
         move: "베이징루 톈허청 내 이동",
         query: "小炳胜 北京路天河城 北京路168号",
         alts: [
+          {
+            name: "아창자 촨차이 ★ (阿强家川菜 · 베이징루 톈허청점)",
+            kind: "30년 노포 광둥식 사천요리 · 쏸차이위 전문",
+            best: "쏸차이위 (酸菜鱼 · 절임배추 생선탕), 샹라샤 (香辣虾), 탄탄면, 마파두부",
+            route: "베이징루 톈허청 B구역 같은 건물 내 이동 (이동 제로)",
+            desc: "광저우 현지인에게 검증된 깔끔한 사천요리 노포. 덜 기름지고 한국인 입맛에 잘 맞음 (2인 ¥160–200).",
+            query: "阿强家川菜 北京路天河城店"
+          },
           {
             name: "타오타오쥐 (陶陶居 · 베이징루점)",
             kind: "보행거리 내 3층 규모 대형 딤섬·구이 식당",
@@ -1513,6 +1563,7 @@ const DAYS = [
         stay: "20–40분", see: "황금빛 야간 조명, 전통 건축",
         photo: "Dafo Temple Guangzhou",
         move: "도보 3분",
+        route: "베이징루 식당에서 도보 3분 → 대불사 앞마당에서 황금빛 야경만 15~20분 감상 → 탑승: 베이징루 외곽 큰길에서 디디 호출",
         query: "大佛寺 北京路 广州"
       },
       {
@@ -1568,6 +1619,22 @@ const DAYS = [
             query: "Manner Coffee 珠江新城"
           },
           {
+            name: "FaFa (育蕾小区店 · 감성 수제 케이크)",
+            kind: "로컬 수제 케이크 & 시그니처 음료 카페 (12:00–19:00)",
+            best: "수제 케이크 (手作蛋糕), 시그니처 음료 (特调饮品) · 1인 약 ¥55",
+            route: "숙소~주장신청(K11) 사이(디디 5~8분) · 길찾기: 牛小灶(뉴샤오자오) 옆 골목 진입 → 10m 직진 → 우회전 끝",
+            desc: "19시 마감. 오후에 K11로 내려가기 전이나 중간 티타임에 들르기 좋은 사진 맛집.",
+            query: "FaFa 育蕾小区店"
+          },
+          {
+            name: "chuchulab 일본식 쇼트케이크 (天河领展广场店)",
+            kind: "쇼핑몰 내 일본식 생크림 케이크 전문점 (10:00–22:00)",
+            best: "일본식 생크림 쇼트케이크 (日式短蛋糕) · 신선한 과일·적당한 당도 · 1인 약 ¥43",
+            route: "K11/주장신청에서 디디 5~8분 · 马场路36号 领展广场(링잔광장) 1층 동북문",
+            desc: "22시까지 영업해 오후 티타임은 물론 야경 후 호텔 복귀 길에 케이크 포장하기도 좋음.",
+            query: "chuchulab 天河领展广场店"
+          },
+          {
             name: "%Arabica (IGC 몰 / 주장신청) 또는 CHAGEE (화청후이)",
             kind: "미니멀 스페셜티 카페 / 프리미엄 밀크티",
             best: "%Arabica: 스페니시 라떼 / CHAGEE: 백아절현",
@@ -1585,6 +1652,14 @@ const DAYS = [
         move: "K11 아트몰 B1층 (미리 원격 대기 추천)",
         query: "费大厨辣椒炒肉 广州K11店",
         alts: [
+          {
+            name: "아창자 촨차이 ★ (阿强家川菜 · 링잔광장 4층점)",
+            kind: "30년 노포 광둥식 사천요리 · 쏸차이위 전문",
+            best: "쏸차이위 (酸菜鱼 · 절임배추 생선탕), 샹라샤 (香辣虾), 탄탄면, 마파두부",
+            route: "K11에서 디디 5~8분 · 领展广场 4층 (1층 chuchulab 케이크집과 같은 쇼핑몰)",
+            desc: "깔끔한 매콤함으로 인기 많은 사천요리 노포. 식사 후 같은 몰 1층에서 chuchulab 케이크 포장까지 한 번에 가능 (2인 ¥160–200).",
+            query: "阿强家川菜 天河领展广场店"
+          },
           {
             name: "촨푸인 사천회관 (川府隐 四川会馆 · 마파두부)",
             kind: "고급 사천요리 레스토랑",
@@ -1615,7 +1690,8 @@ const DAYS = [
         desc: "타워에 들어가지 않고, 어두워진 저녁 K11 바로 앞 공원 평지 산책로에서 강 건너 조명 켜진 광저우타워와 스카이라인 감상.",
         stay: "30–60분", see: "광저우타워 조명, 주강 강변 야경",
         photo: "Canton Tower night",
-        move: "K11 아트몰 바로 앞 평지 산책",
+        move: "K11 아트몰 바로 앞 평지 산책 (보행교 하이신차오 건너지 않음)",
+        route: "K11 남쪽 출구 → 화청광장 남단·I ❤️ GZ 포토존(광저우대극장·광저우타워 정면 구도) → 하이신샤 강변 평지 산책로(30~60분) → 탑승: K11 또는 화청광장 주변에서 디디 호출",
         query: "海心沙亚运公园"
       },
       {
@@ -1785,6 +1861,7 @@ function renderDay(i) {
         <div class="kind-line"><span class="kind-dot ${e.dot || ""}"></span>${esc(e.kind)}</div>
         ${e.best ? `<div class="best-box ${e.pill === "cafe" ? "cafe-best" : ""}"><b>BEST</b>${esc(e.best)}</div>` : ""}
         <p class="ev-desc">${esc(e.desc)}</p>
+        ${e.route ? `<div class="ev-route"><b>🚕 디디 포인트 &amp; 내부 동선</b>${esc(e.route)}</div>` : ""}
 
         ${metas.length ? `<div class="meta-grid">${metas.join("")}</div>` : ""}
 
@@ -1848,7 +1925,7 @@ function renderNearby() {
     <button class="seg-btn ${t === activeType ? "active" : ""}" data-type="${t}">${t}</button>
   `).join("");
 
-  const malls = ["전체", "타이쿠후이", "정자광장", "파크센트럴", "톈허청"];
+  const malls = ["전체", "타이쿠후이", "정자광장", "파크센트럴", "톈허청", "주변 카페"];
   document.getElementById("mall-filter").innerHTML = malls.map(m => `
     <button class="mf-btn ${m === activeMall ? "active" : ""}" data-mall="${m}">${m}</button>
   `).join("");
@@ -1951,6 +2028,12 @@ function openSheet(type) {
         • <b>날씨:</b> 12월 말 선선한 건기(낮 18–22°C, 밤 10–14°C). 실내 난방이 약해 경량 패딩·가디건 필수.<br>
         • <b>원격 줄서기:</b> 페이다추·아마수작·도도거·점도덕·빙승은 30~40분 전 위챗/알리페이 원격 대기(<code>取号</code>) 권장.<br>
         • <b>디디 핀:</b> 공원·쇼핑몰은 반드시 구체적 게이트(예: <code>越秀公园-西门</code>)로 호출.
+      </div>
+      <div class="big-card" style="font-size:12.5px;color:var(--ink-2);line-height:1.68">
+        <div class="bento-kicker" style="color:var(--accent)">동선 내 쇼핑 · 기념품 추천</div>
+        • <b>광둥 전통 과자:</b> 광저우주가·타오타오쥐 베이커리 코너에서 에그롤(蛋卷), 아몬드 쿠키(杏仁饼), 지자이빙(鸡仔饼) 구매 가능.<br>
+        • <b>간식·디저트 포장:</b> 베이징루 바오페스트리(鲍师傅) 해태 육송 샤오베이(海苔酥松小贝) · 링잔광장 1층 chuchulab 케이크.<br>
+        • <b>차·굿즈·마트:</b> CHAGEE/HEYTEA 티백·굿즈, 베이징루 미니소 랜드(MINISO LAND), 타이쿠후이/정자광장 대형 마트에서 현지 과자·소스류.
       </div>
     `;
   }
